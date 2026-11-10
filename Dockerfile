@@ -39,7 +39,7 @@ ARG SABNZBD_PRERELEASE=false
 # install sabnzbd from source
 RUN --mount=from=ghcr.io/astral-sh/uv,source=/uv,target=/bin/uv \
   cd /tmp &&\
-  if [ "${SABNZBD_PRERELEASE}" = "true" ]; then SABNZBD_VERSION="$(if [ -z "${SABNZBD_VERSION}" ]; then wget -q -O - https://api.github.com/repos/sabnzbd/sabnzbd/releases | jq -r '.[]|select(.prerelease == true)|.tag_name' | head -n 1; else echo "${SABNZBD_VERSION}"; fi)"; else SABNZBD_VERSION="$(if [ -z "${SABNZBD_VERSION}" ]; then wget -q -O - https://api.github.com/repos/sabnzbd/sabnzbd/releases | jq -r '.[]|.tag_name' | grep -F "${SABNZBD_MAJ_MIN}." | grep -viE '(RC)|(Beta)' | head -n 1; else echo "${SABNZBD_VERSION}"; fi)"; fi &&\
+  if [ "${SABNZBD_PRERELEASE}" = "true" ]; then SABNZBD_VERSION="${SABNZBD_VERSION:-$(wget -q -O - https://api.github.com/repos/sabnzbd/sabnzbd/releases | jq -r '.[]|select(.prerelease == true)|.tag_name' | head -n 1)}"; else SABNZBD_VERSION="${SABNZBD_VERSION:-$(wget -q -O - https://api.github.com/repos/sabnzbd/sabnzbd/releases | jq -r '.[]|.tag_name' | grep -F "${SABNZBD_MAJ_MIN}." | grep -viE '(RC)|(Beta)' | head -n 1)}"; fi &&\
   wget -nv "https://github.com/sabnzbd/sabnzbd/releases/download/${SABNZBD_VERSION}/SABnzbd-${SABNZBD_VERSION}-src.tar.gz" &&\
   tar xvf "SABnzbd-${SABNZBD_VERSION}-src.tar.gz" &&\
   rm "SABnzbd-${SABNZBD_VERSION}-src.tar.gz" &&\
