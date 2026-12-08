@@ -1,5 +1,5 @@
 # rebased/repackaged base image that only updates existing packages
-FROM mbentley/debian:bookworm
+FROM mbentley/debian:trixie
 LABEL maintainer="Matt Bentley <mbentley@mbentley.net>"
 
 ARG DEBIAN_FRONTEND=noninteractive
@@ -50,7 +50,7 @@ RUN --mount=from=ghcr.io/astral-sh/uv,source=/uv,target=/bin/uv \
   uv pip install -r requirements.txt --upgrade --link-mode copy
 
 # create non-root user
-RUN ln -sf /usr/share/zoneinfo/US/Eastern /etc/localtime &&\
+RUN ln -sf /usr/share/zoneinfo/America/New_York /etc/localtime &&\
   groupadd -g 501 sabnzbd &&\
   useradd -u 501 -g 501 -d /etc/sabnzbd sabnzbd &&\
   mkdir -p /etc/sabnzbd/scripts &&\

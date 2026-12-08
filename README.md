@@ -1,7 +1,7 @@
 # mbentley/sabnzbd
 
 docker image for sabnzbd (from source)
-based off of debian:bookworm
+based off of debian:trixie
 
 ## Tags
 
