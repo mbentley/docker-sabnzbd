@@ -5,14 +5,15 @@ based off of debian:trixie
 
 ## Tags
 
-* `latest`, `5`, `5.2` ([Dockerfile](./Dockerfile))
-* `5.1` ([Dockerfile](./Dockerfile))
-* `rc` ([Dockerfile](./Dockerfile))
+* `latest`, `5`, `5.2` ([Dockerfile.5.2](./Dockerfile.5.2))
+* `5.1` ([Dockerfile.5.1](./Dockerfile.5.1))
+* `prerelease` ([Dockerfile.5.2](./Dockerfile.5.2))
 
 ### Archived Tags
 
 These tags still exist but are no longer getting security updates:
 
+* `rc` - replaced by `prerelease`
 * `5.0`  ([Dockerfile](./Dockerfile))
 * `4`, `4.5` ([Dockerfile](./Dockerfile))
 * `4.4`  ([Dockerfile](./Dockerfile))
