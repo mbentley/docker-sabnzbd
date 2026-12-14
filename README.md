@@ -5,7 +5,8 @@ based off of debian:trixie
 
 ## Tags
 
-* `latest`, `5`, `5.1` ([Dockerfile](./Dockerfile))
+* `latest`, `5`, `5.2` ([Dockerfile](./Dockerfile))
+* `5.1` ([Dockerfile](./Dockerfile))
 * `rc` ([Dockerfile](./Dockerfile))
 
 ### Archived Tags
